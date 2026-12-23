@@ -7,102 +7,159 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <header class="header" id="header">
-    <nav class="nav" aria-label="Main navigation">
-      <a href="#" class="logo" aria-label="Nishit Patel">Nishit Patel</a>
-      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-list" aria-label="Open menu">
-        <span class="nav-toggle-icon"></span>
-      </button>
-      <ul class="nav-list" id="nav-list">
-        <li><a href="#hero">Home</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
-  </header>
+  <a href="#content" class="skip-link">Skip to content</a>
 
-  <main>
-    <section class="hero reveal" id="hero">
-      <div class="hero-inner">
-        <div class="hero-content">
-          <h1 class="hero-title">Nishit Patel</h1>
-          <p class="hero-headline">Toronto-based developer rebuilding in public</p>
-          <p class="hero-subtext">JavaScript, React, Node.js, Python, SQL | Event operations background</p>
-          <p class="hero-availability">Returning to Toronto March 2, 2027. Available for video interviews now.</p>
-          <a href="https://github.com/Nish1199" class="btn" target="_blank" rel="noopener noreferrer">GitHub: Nish1199</a>
+  <div class="shell">
+    <aside class="identity" id="identity">
+      <div class="identity-inner">
+        <h1 class="identity-name">Nishit Patel</h1>
+        <p class="identity-role">Toronto-based developer rebuilding in public</p>
+        <p class="identity-tagline">JavaScript, React, Node.js, Python, SQL — with an event operations background.</p>
+
+        <div class="social-buttons">
+          <a href="https://github.com/Nish1199" class="social-btn" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://linkedin.com/in/nishit-patel-842b91165" class="social-btn" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         </div>
-        <div class="hero-profile">
-          <span class="profile-title">Profile</span>
-          <ul class="profile-list">
-            <li><strong>Location:</strong> Toronto-based</li>
-            <li><strong>Education:</strong> Advanced Diploma in Computer Software Engineering, Centennial College (2022)</li>
-            <li><strong>Experience:</strong> Event security supervisor / office administrator, leading teams of 15-50 staff</li>
-            <li><strong>Availability:</strong> Returning to Toronto March 2, 2027 — available for video interviews now</li>
-          </ul>
+
+        <div class="availability">
+          <span class="availability-dot" aria-hidden="true"></span>
+          <span>Returning to Toronto March 2, 2027. Available for video interviews now, and able to return earlier for the right role.</span>
         </div>
+
+        <nav class="vertical-nav" aria-label="Main navigation">
+          <a href="#about" class="nav-item"><span class="nav-line"></span><span class="nav-label">About</span></a>
+          <a href="#experience" class="nav-item"><span class="nav-line"></span><span class="nav-label">Experience</span></a>
+          <a href="#education" class="nav-item"><span class="nav-line"></span><span class="nav-label">Education</span></a>
+          <a href="#skills" class="nav-item"><span class="nav-line"></span><span class="nav-label">Skills</span></a>
+          <a href="#projects" class="nav-item"><span class="nav-line"></span><span class="nav-label">Projects</span></a>
+          <a href="#contact" class="nav-item"><span class="nav-line"></span><span class="nav-label">Contact</span></a>
+        </nav>
       </div>
-    </section>
+    </aside>
 
-    <section class="about reveal" id="about">
-      <h2 class="section-title">About</h2>
-      <p class="about-text">
-        Advanced Diploma in Computer Software Engineering, Centennial College (2022).
-        Software engineering internship with the Ontario Ministry of Children, Community and Social Services (2019).
-        Since 2022, event security supervisor / office administrator in Toronto, leading teams of 15-50 staff and
-        handling deployment records, reporting, inventory, and client staffing plans.
-        Currently rebuilding coding skills with a focus on JavaScript.
-      </p>
-    </section>
-
-    <section class="skills reveal" id="skills">
-      <h2 class="section-title">Skills</h2>
-      <ul class="skills-list">
-        <li>JavaScript</li>
-        <li>React</li>
-        <li>Node.js</li>
-        <li>Python</li>
-        <li>SQL (Oracle)</li>
-        <li>Git</li>
-        <li>REST APIs</li>
-        <li>Java</li>
-        <li>MongoDB</li>
-        <li>C#</li>
-        <li>ASP.NET Core</li>
-      </ul>
-      <p class="skills-note">Familiar: Java, MongoDB, C#, ASP.NET Core</p>
-    </section>
-
-    <section class="projects reveal" id="projects">
-      <h2 class="section-title">Projects</h2>
-      <div class="projects-grid reveal">
-        <article class="project-card reveal">
-        <h3 class="project-title">Ticket Manager</h3>
-        <p class="project-status">In progress</p>
-        <p class="project-description">
-          Python project with a tested Ticket model covering priority/status,
-          validation, assignment, and resolve/reopen workflows.
+    <div class="content" id="content">
+      <section class="section reveal" id="about" aria-labelledby="about-heading">
+        <h2 class="section-heading" id="about-heading">About</h2>
+        <p class="about-text">
+          Advanced Diploma in Computer Software Engineering, Centennial College, 2022. Software engineering internship,
+          Ontario Ministry of Children, Community and Social Services, 2019. Since 2022, event security supervisor /
+          office administrator in Toronto, leading teams of 15-50 staff, handling deployment records, reporting,
+          inventory, and client staffing plans. Currently rebuilding coding skills, focused on JavaScript. Oracle
+          Database 19c: Advanced SQL certificate.
         </p>
-      </article>
-      <article class="project-card reveal">
-        <h3 class="project-title">Company Management System</h3>
-        <p class="project-description">
-          C#/.NET REST API with an MVC client, originally built for AWS Elastic Beanstalk deployment.
-        </p>
-      </article>
-      </div>
-    </section>
+      </section>
 
-    <section class="contact reveal" id="contact">
-      <h2 class="section-title">Contact</h2>
-      <p class="contact-text">GitHub: <a href="https://github.com/Nish1199" target="_blank" rel="noopener noreferrer">https://github.com/Nish1199</a></p>
-    </section>
-  </main>
+      <section class="section reveal" id="experience" aria-labelledby="experience-heading">
+        <h2 class="section-heading" id="experience-heading">Experience</h2>
+        <div class="experience-list">
+          <article class="experience-item reveal">
+            <span class="experience-date">2022 — Present</span>
+            <h3 class="experience-title">Event Security Supervisor / Office Administrator</h3>
+            <p class="experience-place">Main Event Security — Toronto, ON</p>
+            <p class="experience-summary">
+              Lead teams of 15 to 50 security staff at major Toronto event venues, coordinating assignments, safety
+              protocols, and emergency response. Track attendance for around 400 staff at large events, maintaining
+              deployment records; manage uniform/equipment issuance and inventory. Turn client staffing requirements
+              into guard-count plans; compile incident and post-event reports for clients.
+            </p>
+            <ul class="experience-pills">
+              <li>Teams of 15-50</li>
+              <li>Deployment records</li>
+              <li>Reporting</li>
+              <li>Inventory</li>
+              <li>Client staffing plans</li>
+            </ul>
+          </article>
+          <article class="experience-item reveal">
+            <span class="experience-date">2019</span>
+            <h3 class="experience-title">Software Engineering Intern</h3>
+            <p class="experience-place">Ontario Ministry of Children, Community and Social Services — Toronto, ON</p>
+            <p class="experience-summary">
+              Built new features for a web application in collaboration with senior engineers. Contributed to a testing
+              framework and participated in code reviews and daily stand-ups.
+            </p>
+          </article>
+        </div>
+      </section>
 
-  <footer class="footer">
-    <p>&copy; <span id="year"></span> Nishit Patel</p>
-  </footer>
+      <section class="section reveal" id="education" aria-labelledby="education-heading">
+        <h2 class="section-heading" id="education-heading">Education</h2>
+        <div class="experience-list">
+          <article class="experience-item reveal">
+            <span class="experience-date">2022</span>
+            <h3 class="experience-title">Advanced Diploma, Computer Software Engineering</h3>
+            <p class="experience-place">Centennial College — Toronto, ON</p>
+            <p class="experience-summary">Oracle Database 19c: Advanced SQL certificate (LinkedIn Learning, 2023).</p>
+            <ul class="experience-pills">
+              <li>Oracle Database 19c: Advanced SQL</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="section reveal" id="skills" aria-labelledby="skills-heading">
+        <h2 class="section-heading" id="skills-heading">Skills</h2>
+        <ul class="pills">
+          <li>JavaScript</li>
+          <li>React</li>
+          <li>Node.js</li>
+          <li>Python</li>
+          <li>SQL (Oracle)</li>
+          <li>Git</li>
+          <li>REST APIs</li>
+        </ul>
+        <p class="skills-note">Familiar: Java, MongoDB, C#, ASP.NET Core</p>
+      </section>
+
+      <section class="section reveal" id="projects" aria-labelledby="projects-heading">
+        <h2 class="section-heading" id="projects-heading">Projects</h2>
+        <div class="project-list">
+          <article class="project-card reveal">
+            <div class="project-initial">T</div>
+            <div class="project-body">
+              <h3 class="project-title"><a href="https://github.com/Nish1199/ticket-manager" target="_blank" rel="noopener noreferrer">Ticket Manager</a></h3>
+              <p class="project-status">In progress</p>
+              <p class="project-description">
+                Python project with a tested Ticket model covering priority/status,
+                validation, assignment, and resolve/reopen.
+              </p>
+              <ul class="project-pills">
+                <li>Python</li>
+              </ul>
+            </div>
+          </article>
+          <article class="project-card reveal">
+            <div class="project-initial">C</div>
+            <div class="project-body">
+              <h3 class="project-title"><a href="https://github.com/Nish1199/AWS-API-Integrated-Project" target="_blank" rel="noopener noreferrer">Company Management System</a></h3>
+              <p class="project-description">
+                C#/.NET REST API with an MVC client, originally built for AWS Elastic Beanstalk deployment.
+              </p>
+              <ul class="project-pills">
+                <li>C#</li>
+                <li>.NET</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section reveal" id="contact" aria-labelledby="contact-heading">
+        <h2 class="section-heading" id="contact-heading">Contact</h2>
+        <ul class="contact-list">
+          <li><a href="mailto:patelnishit1199@gmail.com">patelnishit1199@gmail.com</a></li>
+          <li><a href="tel:+14379225775">437-922-5775</a></li>
+          <li><a href="https://linkedin.com/in/nishit-patel-842b91165" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="https://github.com/Nish1199" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="nishit-patel-resume.docx" download>Download Resume</a></li>
+        </ul>
+      </section>
+
+      <footer class="section-footer">
+        <p>&copy; <span id="year"></span> Nishit Patel</p>
+      </footer>
+    </div>
+  </div>
 
   <script src="script.js"></script>
 </body>

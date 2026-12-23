@@ -1,31 +1,76 @@
 /* Portfolio site script — Nishit Patel
-   Mobile nav toggle + Intersection Observer scroll-reveal animation.
-   No external dependencies. */
+   Spotlight cursor follow, scroll-spy navigation, and scroll-reveal fade-in.
+   Plain JavaScript, no libraries. */
 
 (function () {
   "use strict";
 
-  // ---------- Mobile navigation ----------
-  const navToggle = document.querySelector(".nav-toggle");
-  const navList = document.getElementById("nav-list");
+  const prefersReducedMotion =
+    window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const isFinePointer = window.matchMedia("(pointer: fine)").matches;
 
-  if (navToggle && navList) {
-    navToggle.addEventListener("click", function () {
-      const expanded = navToggle.getAttribute("aria-expanded") === "true";
-      navToggle.setAttribute("aria-expanded", String(!expanded));
-      navList.classList.toggle("open");
+  // ---------- Soft radial spotlight follows cursor (pointer devices only) ----------
+  if (isFinePointer && !prefersReducedMotion) {
+    const body = document.body;
+    document.addEventListener(
+      "mousemove",
+      function (event) {
+        const x = (event.clientX / window.innerWidth) * 100;
+        const y = (event.clientY / window.innerHeight) * 100;
+        body.style.setProperty("--spot-x", x + "%");
+        body.style.setProperty("--spot-y", y + "%");
+      },
+      { passive: true }
+    );
+  }
+
+  // ---------- Scroll-spy navigation ----------
+  const navItems = Array.from(document.querySelectorAll(".nav-item"));
+  const sectionsById = {};
+  navItems.forEach(function (item) {
+    const href = item.getAttribute("href");
+    if (href && href.startsWith("#")) {
+      sectionsById[href.slice(1)] = { item: item, section: document.getElementById(href.slice(1)) };
+    }
+  });
+
+  function updateActiveNav() {
+    if (!navItems.length) return;
+    const scrollPos = window.pageYOffset || document.documentElement.scrollTop;
+    const threshold = 140;
+
+    let activeId = null;
+    Object.keys(sectionsById).forEach(function (id) {
+      const entry = sectionsById[id];
+      if (!entry.section) return;
+      const rect = entry.section.getBoundingClientRect();
+      const top = rect.top + scrollPos;
+      const bottom = top + entry.section.offsetHeight;
+      if (scrollPos + threshold >= top && scrollPos < bottom) {
+        activeId = id;
+      }
     });
 
-    // Close the mobile menu when a link is clicked.
-    navList.querySelectorAll("a").forEach(function (link) {
-      link.addEventListener("click", function () {
-        navToggle.setAttribute("aria-expanded", "false");
-        navList.classList.remove("open");
-      });
+    // Fallback: About when at the very top.
+    if (scrollPos < threshold && sectionsById["about"]) activeId = "about";
+
+    navItems.forEach(function (item) {
+      const id = item.getAttribute("href").slice(1);
+      if (id === activeId) {
+        item.classList.add("is-active");
+      } else {
+        item.classList.remove("is-active");
+      }
     });
   }
 
-  // ---------- Scroll reveal via Intersection Observer ----------
+  if (navItems.length) {
+    window.addEventListener("scroll", updateActiveNav, { passive: true });
+    updateActiveNav();
+  }
+
+  // ---------- Scroll-reveal fade-in ----------
   const revealTargets = document.querySelectorAll(".reveal");
 
   if ("IntersectionObserver" in window && revealTargets.length) {
@@ -39,8 +84,8 @@
         });
       },
       {
-        threshold: 0.12,
-        rootMargin: "0px 0px -8% 0px",
+        threshold: 0.1,
+        rootMargin: "0px 0px -10% 0px",
       }
     );
 
@@ -48,9 +93,18 @@
       observer.observe(target);
     });
   } else {
-    // Fallback for browsers without IntersectionObserver: show everything.
     revealTargets.forEach(function (target) {
       target.classList.add("is-visible");
+    });
+  }
+
+  // Respect reduced motion: skip fade-in
+  if (prefersReducedMotion) {
+    revealTargets.forEach(function (target) {
+      target.classList.add("is-visible");
+      target.style.transition = "none";
+      target.style.opacity = "1";
+      target.style.transform = "none";
     });
   }
 

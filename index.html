@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nishit Patel — Toronto-based developer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="header" id="header">
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#" class="logo" aria-label="Nishit Patel">Nishit Patel</a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-list" aria-label="Open menu">
+        <span class="nav-toggle-icon"></span>
+      </button>
+      <ul class="nav-list" id="nav-list">
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero reveal" id="hero">
+      <div class="hero-inner">
+        <div class="hero-content">
+          <h1 class="hero-title">Nishit Patel</h1>
+          <p class="hero-headline">Toronto-based developer rebuilding in public</p>
+          <p class="hero-subtext">JavaScript, React, Node.js, Python, SQL | Event operations background</p>
+          <p class="hero-availability">Returning to Toronto March 2, 2027. Available for video interviews now.</p>
+          <a href="https://github.com/Nish1199" class="btn" target="_blank" rel="noopener noreferrer">GitHub: Nish1199</a>
+        </div>
+        <div class="hero-profile">
+          <span class="profile-title">Profile</span>
+          <ul class="profile-list">
+            <li><strong>Location:</strong> Toronto-based</li>
+            <li><strong>Education:</strong> Advanced Diploma in Computer Software Engineering, Centennial College (2022)</li>
+            <li><strong>Experience:</strong> Event security supervisor / office administrator, leading teams of 15-50 staff</li>
+            <li><strong>Availability:</strong> Returning to Toronto March 2, 2027 — available for video interviews now</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="about reveal" id="about">
+      <h2 class="section-title">About</h2>
+      <p class="about-text">
+        Advanced Diploma in Computer Software Engineering, Centennial College (2022).
+        Software engineering internship with the Ontario Ministry of Children, Community and Social Services (2019).
+        Since 2022, event security supervisor / office administrator in Toronto, leading teams of 15-50 staff and
+        handling deployment records, reporting, inventory, and client staffing plans.
+        Currently rebuilding coding skills with a focus on JavaScript.
+      </p>
+    </section>
+
+    <section class="skills reveal" id="skills">
+      <h2 class="section-title">Skills</h2>
+      <ul class="skills-list">
+        <li>JavaScript</li>
+        <li>React</li>
+        <li>Node.js</li>
+        <li>Python</li>
+        <li>SQL (Oracle)</li>
+        <li>Git</li>
+        <li>REST APIs</li>
+        <li>Java</li>
+        <li>MongoDB</li>
+        <li>C#</li>
+        <li>ASP.NET Core</li>
+      </ul>
+      <p class="skills-note">Familiar: Java, MongoDB, C#, ASP.NET Core</p>
+    </section>
+
+    <section class="projects reveal" id="projects">
+      <h2 class="section-title">Projects</h2>
+      <div class="projects-grid reveal">
+        <article class="project-card reveal">
+        <h3 class="project-title">Ticket Manager</h3>
+        <p class="project-status">In progress</p>
+        <p class="project-description">
+          Python project with a tested Ticket model covering priority/status,
+          validation, assignment, and resolve/reopen workflows.
+        </p>
+      </article>
+      <article class="project-card reveal">
+        <h3 class="project-title">Company Management System</h3>
+        <p class="project-description">
+          C#/.NET REST API with an MVC client, originally built for AWS Elastic Beanstalk deployment.
+        </p>
+      </article>
+      </div>
+    </section>
+
+    <section class="contact reveal" id="contact">
+      <h2 class="section-title">Contact</h2>
+      <p class="contact-text">GitHub: <a href="https://github.com/Nish1199" target="_blank" rel="noopener noreferrer">https://github.com/Nish1199</a></p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; <span id="year"></span> Nishit Patel</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
